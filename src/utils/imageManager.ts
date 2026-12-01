@@ -103,25 +103,27 @@ export function removeCoverForSlug(slug: string): void {
   }
 }
 
+export function resolveProductionCover(slug: string, defaultImage?: string): string | undefined {
+  const saved = getSavedCovers();
+  if (slug in saved) return saved[slug] || defaultImage || undefined;
+  return defaultImage || OFFICIAL_COVERS_REGISTRY[slug] || undefined;
+}
+
 export function useProductionCover(slug: string, defaultImage?: string): string | undefined {
-  const [cover, setCover] = useState<string | undefined>(() => {
-    const saved = getSavedCovers();
-    if (slug in saved) return saved[slug] || undefined;
-    return defaultImage || OFFICIAL_COVERS_REGISTRY[slug] || undefined;
-  });
+  const [, setRevision] = useState(0);
 
   useEffect(() => {
     const update = () => {
-      const saved = getSavedCovers();
-      if (slug in saved) {
-        setCover(saved[slug] || undefined);
-      } else {
-        setCover(OFFICIAL_COVERS_REGISTRY[slug] || defaultImage || undefined);
-      }
+      setRevision((prev) => prev + 1);
     };
     window.addEventListener('covers_updated', update);
-    return () => window.removeEventListener('covers_updated', update);
-  }, [slug, defaultImage]);
+    window.addEventListener('storage', update);
+    return () => {
+      window.removeEventListener('covers_updated', update);
+      window.removeEventListener('storage', update);
+    };
+  }, []);
 
-  return cover;
+  return resolveProductionCover(slug, defaultImage);
 }
+

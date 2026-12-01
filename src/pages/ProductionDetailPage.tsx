@@ -412,6 +412,7 @@ export function ProductionDetailPage({ slug, onNavigate }: ProductionDetailPageP
             <div className="relative w-full max-w-[430px] mx-auto lg:mx-0 aspect-[2/3] rounded-2xl overflow-hidden bg-slate-100 shadow-lg border border-slate-200/80 group">
               {coverImage ? (
                 <img
+                  key={`${production.slug}:${coverImage}`}
                   src={coverImage}
                   alt={`Cartaz oficial de ${production.title}`}
                   referrerPolicy="no-referrer"

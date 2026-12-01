@@ -82,7 +82,7 @@ function AppContent() {
 
     // Direct shortcut for /rasga-mortalha-2
     if (pathOnly === '/rasga-mortalha-2') {
-      return <ProductionDetailPage slug="rasga-mortalha-2" onNavigate={navigate} />;
+      return <ProductionDetailPage key="rasga-mortalha-2" slug="rasga-mortalha-2" onNavigate={navigate} />;
     }
     const rasgaChapterMatch = pathOnly.match(/^\/rasga-mortalha-2\/([^/]+)$/);
     if (rasgaChapterMatch) {
@@ -98,7 +98,7 @@ function AppContent() {
 
     // Direct shortcut for /caminho-ao-poder
     if (pathOnly === '/caminho-ao-poder') {
-      return <ProductionDetailPage slug="caminho-ao-poder" onNavigate={navigate} />;
+      return <ProductionDetailPage key="caminho-ao-poder" slug="caminho-ao-poder" onNavigate={navigate} />;
     }
     const caminhoChapterMatch = pathOnly.match(/^\/caminho-ao-poder\/([^/]+)$/);
     if (caminhoChapterMatch) {
@@ -114,7 +114,7 @@ function AppContent() {
 
     // Direct shortcut for /cold-case-brasil
     if (pathOnly === '/cold-case-brasil') {
-      return <ProductionDetailPage slug="cold-case-brasil" onNavigate={navigate} />;
+      return <ProductionDetailPage key="cold-case-brasil" slug="cold-case-brasil" onNavigate={navigate} />;
     }
     const coldCaseChapterMatch = pathOnly.match(/^\/cold-case-brasil\/([^/]+)$/);
     if (coldCaseChapterMatch) {
@@ -130,7 +130,7 @@ function AppContent() {
 
     // Direct shortcut for /451
     if (pathOnly === '/451') {
-      return <ProductionDetailPage slug="451" onNavigate={navigate} />;
+      return <ProductionDetailPage key="451" slug="451" onNavigate={navigate} />;
     }
     const match451Chapter = pathOnly.match(/^\/451\/([^/]+)$/);
     if (match451Chapter) {
@@ -146,7 +146,7 @@ function AppContent() {
 
     // Direct shortcuts for /medusa-a-maldicao-de-atena and /a-maldicao-de-atena
     if (pathOnly === '/medusa-a-maldicao-de-atena' || pathOnly === '/a-maldicao-de-atena') {
-      return <ProductionDetailPage slug="medusa-a-maldicao-de-atena" onNavigate={navigate} />;
+      return <ProductionDetailPage key="medusa-a-maldicao-de-atena" slug="medusa-a-maldicao-de-atena" onNavigate={navigate} />;
     }
     const medusaChapterMatch = pathOnly.match(/^\/(?:medusa-a-maldicao-de-atena|a-maldicao-de-atena)\/([^/]+)$/);
     if (medusaChapterMatch) {
@@ -162,7 +162,7 @@ function AppContent() {
 
     // Direct shortcuts for /pandorum
     if (pathOnly === '/pandorum') {
-      return <ProductionDetailPage slug="pandorum" onNavigate={navigate} />;
+      return <ProductionDetailPage key="pandorum" slug="pandorum" onNavigate={navigate} />;
     }
     const pandorumChapterMatch = pathOnly.match(/^\/pandorum\/([^/]+)$/);
     if (pandorumChapterMatch) {
@@ -178,7 +178,7 @@ function AppContent() {
 
     // Direct shortcuts for /pandorum-2 and /pandorum2
     if (pathOnly === '/pandorum-2' || pathOnly === '/pandorum2') {
-      return <ProductionDetailPage slug="pandorum-2" onNavigate={navigate} />;
+      return <ProductionDetailPage key="pandorum-2" slug="pandorum-2" onNavigate={navigate} />;
     }
     const pandorum2ChapterMatch = pathOnly.match(/^\/(?:pandorum-2|pandorum2)\/([^/]+)$/);
     if (pandorum2ChapterMatch) {
@@ -194,7 +194,7 @@ function AppContent() {
 
     // Direct shortcuts for /a-santa-do-pau-oco and /santa-do-pau-oco
     if (pathOnly === '/a-santa-do-pau-oco' || pathOnly === '/santa-do-pau-oco') {
-      return <ProductionDetailPage slug="a-santa-do-pau-oco" onNavigate={navigate} />;
+      return <ProductionDetailPage key="a-santa-do-pau-oco" slug="a-santa-do-pau-oco" onNavigate={navigate} />;
     }
     const santaChapterMatch = pathOnly.match(/^\/(?:a-santa-do-pau-oco|santa-do-pau-oco)\/([^/]+)$/);
     if (santaChapterMatch) {
@@ -210,7 +210,7 @@ function AppContent() {
 
     // Direct shortcuts for /homem-com-h
     if (pathOnly === '/homem-com-h') {
-      return <ProductionDetailPage slug="homem-com-h" onNavigate={navigate} />;
+      return <ProductionDetailPage key="homem-com-h" slug="homem-com-h" onNavigate={navigate} />;
     }
     const homemChapterMatch = pathOnly.match(/^\/homem-com-h\/([^/]+)$/);
     if (homemChapterMatch) {
@@ -226,7 +226,7 @@ function AppContent() {
 
     // Direct shortcuts for /o-suplicio
     if (pathOnly === '/o-suplicio') {
-      return <ProductionDetailPage slug="o-suplicio" onNavigate={navigate} />;
+      return <ProductionDetailPage key="o-suplicio" slug="o-suplicio" onNavigate={navigate} />;
     }
     const suplicioChapterMatch = pathOnly.match(/^\/o-suplicio\/([^/]+)$/);
     if (suplicioChapterMatch) {
@@ -242,7 +242,7 @@ function AppContent() {
 
     // Direct shortcuts for /ponto-fraco
     if (pathOnly === '/ponto-fraco') {
-      return <ProductionDetailPage slug="ponto-fraco" onNavigate={navigate} />;
+      return <ProductionDetailPage key="ponto-fraco" slug="ponto-fraco" onNavigate={navigate} />;
     }
     const pontoFracoChapterMatch = pathOnly.match(/^\/ponto-fraco\/([^/]+)$/);
     if (pontoFracoChapterMatch) {
@@ -258,7 +258,7 @@ function AppContent() {
 
     // Direct shortcuts for /sena
     if (pathOnly === '/sena') {
-      return <ProductionDetailPage slug="sena" onNavigate={navigate} />;
+      return <ProductionDetailPage key="sena" slug="sena" onNavigate={navigate} />;
     }
     const senaChapterMatch = pathOnly.match(/^\/sena\/([^/]+)$/);
     if (senaChapterMatch) {
@@ -274,7 +274,7 @@ function AppContent() {
 
     // Direct shortcuts for /infidelidade
     if (pathOnly === '/infidelidade') {
-      return <ProductionDetailPage slug="infidelidade" onNavigate={navigate} />;
+      return <ProductionDetailPage key="infidelidade" slug="infidelidade" onNavigate={navigate} />;
     }
     const infidelidadeChapterMatch = pathOnly.match(/^\/infidelidade\/([^/]+)$/);
     if (infidelidadeChapterMatch) {
@@ -290,7 +290,7 @@ function AppContent() {
 
     // Direct shortcuts for /nada-alem-do-seu-amor
     if (pathOnly === '/nada-alem-do-seu-amor') {
-      return <ProductionDetailPage slug="nada-alem-do-seu-amor" onNavigate={navigate} />;
+      return <ProductionDetailPage key="nada-alem-do-seu-amor" slug="nada-alem-do-seu-amor" onNavigate={navigate} />;
     }
     const nadaAlemChapterMatch = pathOnly.match(/^\/nada-alem-do-seu-amor\/([^/]+)$/);
     if (nadaAlemChapterMatch) {
@@ -306,7 +306,7 @@ function AppContent() {
 
     // Direct shortcuts for /socio-do-amor
     if (pathOnly === '/socio-do-amor') {
-      return <ProductionDetailPage slug="socio-do-amor" onNavigate={navigate} />;
+      return <ProductionDetailPage key="socio-do-amor" slug="socio-do-amor" onNavigate={navigate} />;
     }
     const socioDoAmorChapterMatch = pathOnly.match(/^\/socio-do-amor\/([^/]+)$/);
     if (socioDoAmorChapterMatch) {
@@ -324,7 +324,7 @@ function AppContent() {
     const productionMatch = pathOnly.match(/^\/webs\/([^/]+)$/);
     if (productionMatch) {
       const [, slug] = productionMatch;
-      return <ProductionDetailPage slug={slug} onNavigate={navigate} />;
+      return <ProductionDetailPage key={slug} slug={slug} onNavigate={navigate} />;
     }
 
     // 4. Catalog: /webs
@@ -350,7 +350,7 @@ function AppContent() {
     const communityStoryMatch = pathOnly.match(/^\/comunidade\/([^/]+)$/);
     if (communityStoryMatch) {
       const [, slug] = communityStoryMatch;
-      return <CommunityStoryDetailPage slug={slug} onNavigate={navigate} />;
+      return <CommunityStoryDetailPage key={slug} slug={slug} onNavigate={navigate} />;
     }
 
     // Community Home: /comunidade
