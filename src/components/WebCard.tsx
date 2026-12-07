@@ -17,7 +17,9 @@ export function WebCard({ production, onNavigate, compact = false }: WebCardProp
   const coverImage = useProductionCover(production.slug, production.coverImage);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
 
+  const isEspecial = production.category === 'Especial';
   const isSerie = production.category === 'Web série';
+  const usesEpisodes = production.unitType === 'episódios';
 
   return (
     <>
@@ -51,7 +53,7 @@ export function WebCard({ production, onNavigate, compact = false }: WebCardProp
 
               <div className="my-auto z-10 px-2">
                 <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-[#D80050] shadow-xs">
-                  {isSerie ? <Film className="w-6 h-6" /> : <BookOpen className="w-6 h-6" />}
+                  {isEspecial ? <Sparkles className="w-6 h-6" /> : usesEpisodes ? <Film className="w-6 h-6" /> : <BookOpen className="w-6 h-6" />}
                 </div>
                 <h4 className="text-sm font-bold text-slate-900 font-editorial tracking-wide line-clamp-2 uppercase">
                   {production.title}
@@ -92,7 +94,9 @@ export function WebCard({ production, onNavigate, compact = false }: WebCardProp
           <div className="absolute top-2 left-2 z-10 flex flex-col gap-1 pointer-events-none">
             <span
               className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-xs ${
-                isSerie
+                isEspecial
+                  ? 'bg-amber-600 text-white'
+                  : isSerie
                   ? 'bg-blue-600 text-white'
                   : 'bg-[#D80050] text-white'
               }`}

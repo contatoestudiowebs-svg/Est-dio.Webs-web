@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { getAuthorBySlug, getAuthorWorksCount } from '../data/authors';
 import { getProductionsByAuthor } from '../data/productions';
 import { WebCard } from '../components/WebCard';
-import { ArrowLeft, BookOpen, Film, User, Layers, Star, ChevronRight } from 'lucide-react';
+import { ArrowLeft, BookOpen, Film, User, Layers, Star, ChevronRight, Sparkles } from 'lucide-react';
 import { ProductionCategory } from '../types';
 import { SEOHead } from '../components/SEOHead';
 import { AwardedWebsModal } from '../components/AwardedWebsModal';
@@ -130,6 +130,12 @@ export function AuthorDetailPage({ slug, onNavigate }: AuthorDetailPageProps) {
                 <Film className="w-3.5 h-3.5" />
                 <strong className="text-slate-900">{counts.series}</strong> web séries
               </span>
+              {counts.especiais > 0 && (
+                <span className="text-xs px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-medium flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <strong className="text-slate-900">{counts.especiais}</strong> {counts.especiais === 1 ? 'especial' : 'especiais'}
+                </span>
+              )}
             </div>
 
             {/* Author Award Star Badge */}
@@ -214,6 +220,19 @@ export function AuthorDetailPage({ slug, onNavigate }: AuthorDetailPageProps) {
               <Film className="w-3.5 h-3.5" />
               <span>Web Séries ({counts.series})</span>
             </button>
+            {counts.especiais > 0 && (
+              <button
+                onClick={() => setCategoryFilter('Especial')}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5 ${
+                  categoryFilter === 'Especial'
+                    ? 'bg-amber-600 text-white shadow-xs'
+                    : 'bg-white text-slate-700 hover:text-slate-950 border border-slate-200'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Especiais ({counts.especiais})</span>
+              </button>
+            )}
           </div>
         </div>
 

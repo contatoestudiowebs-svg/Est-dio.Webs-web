@@ -313,6 +313,13 @@ export const PRODUCTION_AGE_RATINGS: Record<string, ProductionAdvisory> = {
     advisoryNote:
       'Aborda a rotina e os perigos do mercado internacional da moda, pressões de agências e abusos de poder.',
   },
+  // O Natal que Ficou
+  'o-natal-que-ficou': {
+    ageRating: '10',
+    descriptors: ['Temas Sensíveis', 'Drama Familiar'],
+    advisoryNote:
+      'Especial de Natal emocionante que aborda superação do luto, acolhimento e solidariedade em um abrigo de idosos.',
+  },
 };
 
 export function getProductionAdvisory(slug: string, defaultRating: AgeRatingCode = '12'): ProductionAdvisory {

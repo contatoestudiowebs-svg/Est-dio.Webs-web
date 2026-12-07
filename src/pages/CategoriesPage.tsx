@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Film, Tv, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { BookOpen, Film, Sparkles, ArrowRight } from 'lucide-react';
 import { PRODUCTIONS_DATA } from '../data/productions';
 import { SEOHead } from '../components/SEOHead';
 
@@ -10,12 +10,13 @@ interface CategoriesPageProps {
 export function CategoriesPage({ onNavigate }: CategoriesPageProps) {
   const novelas = PRODUCTIONS_DATA.filter((p) => p.category === 'Web novela');
   const series = PRODUCTIONS_DATA.filter((p) => p.category === 'Web série');
+  const especiais = PRODUCTIONS_DATA.filter((p) => p.category === 'Especial');
 
   return (
     <div className="min-h-screen py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <SEOHead
         title="Categorias | Estúdio Webs"
-        description="Conheça as duas principais vertentes do Mundo Virtual na web emissora Estúdio Webs: Web Novelas e Web Séries."
+        description="Conheça as vertentes do Mundo Virtual na web emissora Estúdio Webs: Web Novelas, Web Séries e Especiais."
         canonicalPath="/categorias"
       />
 
@@ -31,7 +32,7 @@ export function CategoriesPage({ onNavigate }: CategoriesPageProps) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
         {/* Category: Web Novela */}
         <div className="rounded-2xl bg-white border border-rose-200 p-8 shadow-sm relative overflow-hidden flex flex-col justify-between group">
           <div className="absolute top-0 right-0 w-48 h-48 bg-rose-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -124,6 +125,53 @@ export function CategoriesPage({ onNavigate }: CategoriesPageProps) {
             className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider transition shadow-md shadow-blue-600/20 flex items-center justify-center gap-2"
           >
             <span>Ver Todas as Web Séries ({series.length})</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Category: Especial */}
+        <div className="rounded-2xl bg-white border border-amber-200 p-8 shadow-sm relative overflow-hidden flex flex-col justify-between group">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <div className="p-3.5 rounded-xl bg-amber-50 text-amber-600 border border-amber-200">
+                <Sparkles className="w-8 h-8" />
+              </div>
+              <span className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wider">
+                {especiais.length} {especiais.length === 1 ? 'Obra Oficial' : 'Obras Oficiais'}
+              </span>
+            </div>
+
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-brand mb-3">
+              ESPECIAIS
+            </h2>
+
+            <p className="text-sm text-slate-700 leading-relaxed font-reading mb-6">
+              Edições comemorativas e temáticas produzidas em formato especial de curta duração,
+              reunindo histórias emocionantes e fechadas em <strong>Episódios</strong> exclusivos.
+            </p>
+
+            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6">
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">
+                Destaques da Categoria:
+              </div>
+              <ul className="text-xs text-slate-700 space-y-1.5">
+                {especiais.slice(0, 4).map((e) => (
+                  <li key={e.id} className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-900 truncate mr-2">• {e.title}</span>
+                    <span className="text-slate-500 text-[11px] shrink-0">{e.totalUnits} episódios</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <button
+            onClick={() => onNavigate('/webs?categoria=Especial')}
+            className="w-full py-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase tracking-wider transition shadow-md shadow-amber-600/20 flex items-center justify-center gap-2"
+          >
+            <span>Ver Especiais ({especiais.length})</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

@@ -1,4 +1,4 @@
-export type ProductionCategory = 'Web novela' | 'Web série';
+export type ProductionCategory = 'Web novela' | 'Web série' | 'Especial';
 
 export type ProductionStatus = 'Finalizada' | 'Estreia dia 11 de Janeiro' | 'Em Breve';
 

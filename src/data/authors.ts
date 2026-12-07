@@ -38,11 +38,12 @@ export function getAuthorBySlug(slug: string): Author | undefined {
   return AUTHORS_DATA.find((a) => a.slug === slug);
 }
 
-export function getAuthorWorksCount(authorName: string): { total: number; novelas: number; series: number } {
+export function getAuthorWorksCount(authorName: string): { total: number; novelas: number; series: number; especiais: number } {
   const works = PRODUCTIONS_DATA.filter((p) => p.author.toLowerCase() === authorName.toLowerCase());
   return {
     total: works.length,
     novelas: works.filter((w) => w.category === 'Web novela').length,
-    series: works.filter((w) => w.category === 'Web série').length
+    series: works.filter((w) => w.category === 'Web série').length,
+    especiais: works.filter((w) => w.category === 'Especial').length
   };
 }

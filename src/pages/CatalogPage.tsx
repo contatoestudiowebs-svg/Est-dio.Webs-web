@@ -12,7 +12,8 @@ import {
   SlidersHorizontal,
   ArrowUpDown,
   CheckCircle,
-  RotateCcw
+  RotateCcw,
+  Sparkles
 } from 'lucide-react';
 import { SEOHead } from '../components/SEOHead';
 
@@ -86,7 +87,7 @@ export function CatalogPage({ onNavigate, initialCategory }: CatalogPageProps) {
     <div className="min-h-screen py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <SEOHead
         title="Nossas Webs | Catálogo Oficial | Estúdio Webs"
-        description="Explore o catálogo completo de 31 produções de ficção do Estúdio Webs: Web novelas e Web séries finalizadas de grandes autores."
+        description={`Explore o catálogo completo de ${PRODUCTIONS_DATA.length} produções de ficção do Estúdio Webs: Web novelas, Web séries e Especiais de grandes autores.`}
         canonicalPath="/webs"
       />
 
@@ -151,6 +152,17 @@ export function CatalogPage({ onNavigate, initialCategory }: CatalogPageProps) {
             >
               <Film className="w-4 h-4" />
               <span>Web Série</span>
+            </button>
+            <button
+              onClick={() => setCategoryFilter('Especial')}
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition flex items-center gap-2 ${
+                categoryFilter === 'Especial'
+                  ? 'bg-amber-600 text-white shadow-xs'
+                  : 'bg-slate-50 text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-slate-200'
+              }`}
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Especial</span>
             </button>
           </div>
 

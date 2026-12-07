@@ -488,6 +488,19 @@ export const PRODUCTIONS_DATA: WebProduction[] = [
     coverImage: 'https://static.wixstatic.com/media/cbfc82_c64e16466fcb49278c87acf083f99b97~mv2.png/v1/fill/w_362,h_536,al_c,q_85,enc_avif,quality_auto/cbfc82_c64e16466fcb49278c87acf083f99b97~mv2.png',
     synopsis: 'Com a ambição de tomar Mont-Ar, Emma arma um plano em que mata a rainha e dá um fim ao herdeiro do trono. Ela então casa-se com o rei e o trai ao matá-lo. Ela assume o trono e com ajuda do bruxo Dalibor, ela faz Mont-Ar sucumbir aos seus pés. Anos depois, Emma e Dalibor descobrem que o herdeiro do trono está vivo e que seu reinado está com os dias contados.',
     episodes: UM_NOVO_REI_1_EPISODES
+  },
+  {
+    id: 'o-natal-que-ficou',
+    title: 'O Natal que Ficou',
+    slug: 'o-natal-que-ficou',
+    author: 'Fred Reids',
+    category: 'Especial',
+    unitType: 'episódios',
+    totalUnits: 2,
+    status: 'Em Breve',
+    coverImage: 'https://static.wixstatic.com/media/cbfc82_c17a817d06f64829b37f4bd56a85ee0e~mv2.png',
+    synopsis: 'Gabriel realiza um grande sonho ao comprar sua primeira casa e se prepara para celebrar o primeiro Natal ao lado dos pais em seu novo lar. Cheio de expectativas, ele organiza cada detalhe para receber as pessoas mais importantes de sua vida. Entretanto, uma tragédia inesperada muda completamente o significado daquela noite: seus pais sofrem um grave acidente de carro e não sobrevivem. Diante da dor da perda, Gabriel encontra forças para transformar o sofrimento em um gesto de amor e solidariedade, descobrindo que o verdadeiro espírito natalino está em compartilhar, acolher e fazer a diferença na vida de outras pessoas.',
+    episodes: generateUnits(2, 'episódios')
   }
 ];
 

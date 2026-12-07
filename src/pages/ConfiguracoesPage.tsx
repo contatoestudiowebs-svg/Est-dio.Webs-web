@@ -38,7 +38,7 @@ export function ConfiguracoesPage({ onNavigate }: ConfiguracoesPageProps) {
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState(false);
   const [search, setSearch] = useState('');
-  const [filterCategory, setFilterCategory] = useState<'all' | 'Web série' | 'Web novela' | 'with-cover' | 'without-cover'>('all');
+  const [filterCategory, setFilterCategory] = useState<'all' | 'Web série' | 'Web novela' | 'Especial' | 'with-cover' | 'without-cover'>('all');
   
   // Tracks which production is currently having its cover edited inline
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
@@ -97,6 +97,7 @@ export function ConfiguracoesPage({ onNavigate }: ConfiguracoesPageProps) {
     if (filterCategory === 'without-cover') return !hasCover;
     if (filterCategory === 'Web série') return p.category === 'Web série';
     if (filterCategory === 'Web novela') return p.category === 'Web novela';
+    if (filterCategory === 'Especial') return p.category === 'Especial';
     return true;
   });
 
@@ -297,6 +298,16 @@ export function ConfiguracoesPage({ onNavigate }: ConfiguracoesPageProps) {
                 Web Novelas
               </button>
               <button
+                onClick={() => setFilterCategory('Especial')}
+                className={`px-3 py-1.5 rounded-lg font-bold transition ${
+                  filterCategory === 'Especial'
+                    ? 'bg-amber-600 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Especiais
+              </button>
+              <button
                 onClick={() => setFilterCategory('without-cover')}
                 className={`px-3 py-1.5 rounded-lg font-bold transition ${
                   filterCategory === 'without-cover'
@@ -330,6 +341,7 @@ export function ConfiguracoesPage({ onNavigate }: ConfiguracoesPageProps) {
                 const customCover = savedCovers[production.slug] || production.coverImage;
                 const isEditing = editingSlug === production.slug;
                 const isSaved = savedSuccessSlug === production.slug;
+                const isEspecial = production.category === 'Especial';
                 const isSerie = production.category === 'Web série';
 
                 return (
@@ -367,7 +379,9 @@ export function ConfiguracoesPage({ onNavigate }: ConfiguracoesPageProps) {
                           <div className="flex items-center gap-2 flex-wrap mb-1.5">
                             <span
                               className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                                isSerie
+                                isEspecial
+                                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                                  : isSerie
                                   ? 'bg-blue-50 text-blue-700 border border-blue-200'
                                   : 'bg-rose-50 text-[#D80050] border border-rose-200'
                               }`}

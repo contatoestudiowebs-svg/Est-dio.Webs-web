@@ -71,9 +71,9 @@ export function AuthorsPage({ onNavigate }: AuthorsPageProps) {
                 </div>
 
                 {/* Counts Breakdown Badges */}
-                <div className="grid grid-cols-2 gap-2 mb-5">
+                <div className={`grid ${counts.especiais > 0 ? 'grid-cols-3' : 'grid-cols-2'} gap-2 mb-5`}>
                   <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[#D80050]" />
+                    <BookOpen className="w-4 h-4 text-[#D80050] shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">{counts.novelas}</div>
                       <div className="text-[10px] text-slate-500">Web novelas</div>
@@ -81,12 +81,22 @@ export function AuthorsPage({ onNavigate }: AuthorsPageProps) {
                   </div>
 
                   <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center gap-2">
-                    <Film className="w-4 h-4 text-blue-600" />
+                    <Film className="w-4 h-4 text-blue-600 shrink-0" />
                     <div>
                       <div className="text-xs font-bold text-slate-900">{counts.series}</div>
                       <div className="text-[10px] text-slate-500">Web séries</div>
                     </div>
                   </div>
+
+                  {counts.especiais > 0 && (
+                    <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
+                      <div>
+                        <div className="text-xs font-bold text-slate-900">{counts.especiais}</div>
+                        <div className="text-[10px] text-slate-500">Especiais</div>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Preview list of works */}

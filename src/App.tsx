@@ -320,6 +320,22 @@ function AppContent() {
       );
     }
 
+    // Direct shortcut for /o-natal-que-ficou
+    if (pathOnly === '/o-natal-que-ficou') {
+      return <ProductionDetailPage key="o-natal-que-ficou" slug="o-natal-que-ficou" onNavigate={navigate} />;
+    }
+    const natalChapterMatch = pathOnly.match(/^\/o-natal-que-ficou\/([^/]+)$/);
+    if (natalChapterMatch) {
+      const [, chapterSlug] = natalChapterMatch;
+      return (
+        <ChapterEpisodeReaderPage
+          productionSlug="o-natal-que-ficou"
+          chapterSlug={chapterSlug}
+          onNavigate={navigate}
+        />
+      );
+    }
+
     // 3. Production Detail: /webs/:slug
     const productionMatch = pathOnly.match(/^\/webs\/([^/]+)$/);
     if (productionMatch) {

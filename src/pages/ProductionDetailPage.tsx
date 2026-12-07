@@ -242,10 +242,12 @@ export function ProductionDetailPage({ slug, onNavigate }: ProductionDetailPageP
     );
   }
 
+  const isEspecial = production.category === 'Especial';
   const isSerie = production.category === 'Web série';
-  const unitLabelSingular = isSerie ? 'Episódio' : 'Capítulo';
+  const usesEpisodes = production.unitType === 'episódios';
+  const unitLabelSingular = usesEpisodes ? 'Episódio' : 'Capítulo';
   const firstEpisodeSlug =
-    production.episodes[0]?.slug || (isSerie ? 'episodio-01' : 'capitulo-01');
+    production.episodes[0]?.slug || (usesEpisodes ? 'episodio-01' : 'capitulo-01');
   const awardInfo = getProductionAward(production.slug);
   const authorSlug = production.author.toLowerCase().replace(/\s+/g, '-');
   const officialAuthor = getAuthorBySlug(authorSlug);
@@ -316,7 +318,7 @@ export function ProductionDetailPage({ slug, onNavigate }: ProductionDetailPageP
         canonicalPath={`/webs/${production.slug}`}
         schema={{
           '@context': 'https://schema.org',
-          '@type': isSerie ? 'TVSeries' : 'CreativeWork',
+          '@type': isEspecial ? 'Movie' : isSerie ? 'TVSeries' : 'CreativeWork',
           name: production.title,
           author: {
             '@type': 'Person',
@@ -366,7 +368,7 @@ export function ProductionDetailPage({ slug, onNavigate }: ProductionDetailPageP
               }
               className="hover:text-slate-950 transition-colors cursor-pointer"
             >
-              {isSerie ? 'Séries' : 'Novelas'}
+              {isEspecial ? 'Especiais' : isSerie ? 'Séries' : 'Novelas'}
             </button>
             <span aria-hidden="true" className="text-slate-300">
               /
@@ -421,7 +423,7 @@ export function ProductionDetailPage({ slug, onNavigate }: ProductionDetailPageP
               ) : (
                 <div className="w-full h-full p-8 flex flex-col items-center justify-center text-center bg-gradient-to-b from-slate-100 to-slate-200">
                   <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
-                    {isSerie ? <Film className="w-8 h-8" /> : <BookOpen className="w-8 h-8" />}
+                    {usesEpisodes ? <Film className="w-8 h-8" /> : <BookOpen className="w-8 h-8" />}
                   </div>
                   <p className="text-xl font-black text-slate-900 font-brand">
                     {production.title}
@@ -534,7 +536,7 @@ export function ProductionDetailPage({ slug, onNavigate }: ProductionDetailPageP
                   Extensão & Duração
                 </dt>
                 <dd className="mt-1 text-sm font-bold text-slate-900 tabular-nums">
-                  {production.totalUnits} {production.unitType} · ~{avgReadingMinutes} min/{isSerie ? 'ep.' : 'cap.'}
+                  {production.totalUnits} {production.unitType} · ~{avgReadingMinutes} min/{usesEpisodes ? 'ep.' : 'cap.'}
                 </dd>
               </div>
 
@@ -792,7 +794,7 @@ export function ProductionDetailPage({ slug, onNavigate }: ProductionDetailPageP
                 Roteiros & Leitura Oficial
               </span>
               <h2 className="mt-1 text-2xl sm:text-3xl font-black text-slate-950 font-brand tracking-tight">
-                {isSerie ? 'Episódios' : 'Capítulos'} ({production.totalUnits})
+                {usesEpisodes ? 'Episódios' : 'Capítulos'} ({production.totalUnits})
               </h2>
             </div>
 

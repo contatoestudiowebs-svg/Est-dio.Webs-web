@@ -28,7 +28,7 @@ interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
-type ShowcaseFilter = 'destaques' | 'novelas' | 'series' | 'premiadas';
+type ShowcaseFilter = 'destaques' | 'novelas' | 'series' | 'especiais' | 'premiadas';
 type SpotlightTab = 'grade' | 'premiadas';
 
 interface PosterShowcaseCardProps {
@@ -39,6 +39,7 @@ interface PosterShowcaseCardProps {
 function PosterShowcaseCard({ production, onNavigate }: PosterShowcaseCardProps) {
   const coverUrl = useProductionCover(production.slug, production.coverImage);
   const [imgError, setImgError] = useState(false);
+  const isEspecial = production.category === 'Especial';
   const isSerie = production.category === 'Web série';
   const isPremiere = production.slug === 'amores-feridos';
 
@@ -99,7 +100,7 @@ function PosterShowcaseCard({ production, onNavigate }: PosterShowcaseCardProps)
           <span aria-hidden="true" className="mx-1.5 text-slate-300">
             ·
           </span>
-          <span className={isSerie ? 'text-blue-600 font-semibold' : 'text-[#D80050] font-semibold'}>
+          <span className={isEspecial ? 'text-amber-600 font-semibold' : isSerie ? 'text-blue-600 font-semibold' : 'text-[#D80050] font-semibold'}>
             {production.totalUnits} {production.unitType}
           </span>
         </p>
@@ -178,7 +179,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [showcaseFilter, setShowcaseFilter] = useState<ShowcaseFilter>('destaques');
   const [quickQuery, setQuickQuery] = useState('');
   const [spotlightTab, setSpotlightTab] = useState<SpotlightTab>('grade');
-  const [catalogTab, setCatalogTab] = useState<'novelas' | 'series'>('novelas');
+  const [catalogTab, setCatalogTab] = useState<'novelas' | 'series' | 'especiais'>('novelas');
 
   const novelas = useMemo(
     () => PRODUCTIONS_DATA.filter((p) => p.category === 'Web novela'),
@@ -186,6 +187,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
   );
   const series = useMemo(
     () => PRODUCTIONS_DATA.filter((p) => p.category === 'Web série'),
+    []
+  );
+  const especiais = useMemo(
+    () => PRODUCTIONS_DATA.filter((p) => p.category === 'Especial'),
     []
   );
 
@@ -210,16 +215,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
       pool = novelas;
     } else if (showcaseFilter === 'series') {
       pool = series;
+    } else if (showcaseFilter === 'especiais') {
+      pool = especiais;
     } else if (showcaseFilter === 'premiadas') {
       pool = PRODUCTIONS_DATA.filter((p) => awardedSlugs.has(p.slug));
     } else {
       const prioritySlugs = [
         'amores-feridos',
+        'o-natal-que-ficou',
         'busca-de-bercos',
         'caminho-ao-poder',
         'cold-case-brasil',
         'socio-do-amor',
-        'terra-de-bravos',
       ];
       const priority = prioritySlugs
         .map((s) => PRODUCTIONS_DATA.find((p) => p.slug === s))
@@ -229,7 +236,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
     }
 
     return pool.slice(0, 6);
-  }, [quickQuery, showcaseFilter, novelas, series, awardedSlugs]);
+  }, [quickQuery, showcaseFilter, novelas, series, especiais, awardedSlugs]);
 
   // Right dark column curated rows
   const spotlightGradeItems = useMemo(() => {
@@ -245,7 +252,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
       .filter((p): p is WebProduction => Boolean(p));
   }, []);
 
-  const currentCatalogList = catalogTab === 'novelas' ? novelas : series;
+  const currentCatalogList =
+    catalogTab === 'novelas'
+      ? novelas
+      : catalogTab === 'series'
+      ? series
+      : especiais;
 
   return (
     <div className="min-h-screen bg-[#F5F5F5] text-slate-900">
@@ -363,6 +375,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       { key: 'destaques', label: 'Destaques' },
                       { key: 'novelas', label: `Web Novelas (${novelas.length})` },
                       { key: 'series', label: `Web Séries (${series.length})` },
+                      { key: 'especiais', label: `Especiais (${especiais.length})` },
                       { key: 'premiadas', label: 'Premiadas' },
                     ] as const
                   ).map((item) => {
@@ -550,7 +563,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <div className="mt-6 pt-4 border-t border-slate-800/90 flex items-center justify-between">
               <span className="text-[11px] font-semibold text-slate-400">
-                {novelas.length} novelas · {series.length} séries
+                {novelas.length} novelas · {series.length} séries · {especiais.length} especial
               </span>
               <button
                 type="button"
@@ -709,28 +722,39 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <BookOpen className="w-4 h-4" />
                     <span>Mundo Virtual · Histórias em Capítulos</span>
                   </span>
-                ) : (
+                ) : catalogTab === 'series' ? (
                   <span className="flex items-center gap-1.5 text-blue-600">
                     <Film className="w-4 h-4" />
                     <span>Séries Digitais · Temporadas e Episódios</span>
                   </span>
+                ) : (
+                  <span className="flex items-center gap-1.5 text-amber-600">
+                    <Sparkles className="w-4 h-4" />
+                    <span>Edições Especiais · Episódios Comemorativos</span>
+                  </span>
                 )}
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-950 font-brand tracking-tight">
-                {catalogTab === 'novelas' ? 'WEB NOVELAS' : 'WEB SÉRIES'}
+                {catalogTab === 'novelas'
+                  ? 'WEB NOVELAS'
+                  : catalogTab === 'series'
+                  ? 'WEB SÉRIES'
+                  : 'ESPECIAIS'}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 {catalogTab === 'novelas'
                   ? `${novelas.length} web novelas completas do nosso Mundo Virtual disponíveis para leitura.`
-                  : `${series.length} web séries dinâmicas e finalizadas com todos os episódios disponíveis.`}
+                  : catalogTab === 'series'
+                  ? `${series.length} web séries dinâmicas e finalizadas com todos os episódios disponíveis.`
+                  : `${especiais.length} produção especial temática da grade do Estúdio Webs.`}
               </p>
             </div>
 
-            <div className="flex items-center p-1.5 bg-slate-100 rounded-2xl border border-slate-200 sm:w-auto w-full">
+            <div className="flex items-center flex-wrap p-1.5 bg-slate-100 rounded-2xl border border-slate-200 sm:w-auto w-full gap-1">
               <button
                 type="button"
                 onClick={() => setCatalogTab('novelas')}
-                className={`flex-1 sm:flex-initial px-5 py-2.5 rounded-xl font-extrabold text-xs tracking-wider uppercase transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-extrabold text-xs tracking-wider uppercase transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
                   catalogTab === 'novelas'
                     ? 'bg-[#D80050] text-white shadow-xs'
                     : 'text-slate-700 hover:text-slate-950'
@@ -743,7 +767,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => setCatalogTab('series')}
-                className={`flex-1 sm:flex-initial px-5 py-2.5 rounded-xl font-extrabold text-xs tracking-wider uppercase transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-extrabold text-xs tracking-wider uppercase transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
                   catalogTab === 'series'
                     ? 'bg-blue-600 text-white shadow-xs'
                     : 'text-slate-700 hover:text-slate-950'
@@ -751,6 +775,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
               >
                 <Film className="w-4 h-4" />
                 <span>Web Séries ({series.length})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setCatalogTab('especiais')}
+                className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl font-extrabold text-xs tracking-wider uppercase transition-colors flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
+                  catalogTab === 'especiais'
+                    ? 'bg-amber-600 text-white shadow-xs'
+                    : 'text-slate-700 hover:text-slate-950'
+                }`}
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Especiais ({especiais.length})</span>
               </button>
             </div>
           </div>
@@ -772,13 +809,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onNavigate(
                   catalogTab === 'novelas'
                     ? '/webs?categoria=Web%20novela'
-                    : '/webs?categoria=Web%20série'
+                    : catalogTab === 'series'
+                    ? '/webs?categoria=Web%20série'
+                    : '/webs?categoria=Especial'
                 )
               }
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-slate-950 hover:bg-[#D80050] text-white font-extrabold text-xs tracking-wider uppercase transition-colors cursor-pointer"
             >
               <span>
-                Ver todas as {catalogTab === 'novelas' ? `${novelas.length} Web Novelas` : `${series.length} Web Séries`}
+                Ver {catalogTab === 'novelas' ? `todas as ${novelas.length} Web Novelas` : catalogTab === 'series' ? `todas as ${series.length} Web Séries` : `Especiais (${especiais.length})`}
               </span>
               <ArrowRight className="w-4 h-4" />
             </button>

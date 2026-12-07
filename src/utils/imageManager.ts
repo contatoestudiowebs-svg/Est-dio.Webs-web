@@ -69,6 +69,8 @@ export const OFFICIAL_COVERS_REGISTRY: Record<string, string> = {
     'https://static.wixstatic.com/media/cbfc82_451c396f6dad4600a4d7fd75c97beaab~mv2.png/v1/fill/w_362,h_536,al_c,q_85,enc_avif,quality_auto/cbfc82_451c396f6dad4600a4d7fd75c97beaab~mv2.png',
   'amores-feridos':
     'https://static.wixstatic.com/media/cbfc82_82f27329310c403c8e6c29e4d3285e23~mv2.png/v1/fill/w_362,h_536,al_c,q_85,enc_avif,quality_auto/cbfc82_82f27329310c403c8e6c29e4d3285e23~mv2.png',
+  'o-natal-que-ficou':
+    'https://static.wixstatic.com/media/cbfc82_c17a817d06f64829b37f4bd56a85ee0e~mv2.png',
 };
 
 export function getSavedCovers(): Record<string, string> {

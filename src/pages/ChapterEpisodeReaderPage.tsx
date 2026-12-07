@@ -72,8 +72,10 @@ export function ChapterEpisodeReaderPage({
     );
   }
 
+  const isEspecial = production.category === 'Especial';
   const isSerie = production.category === 'Web série';
-  const unitLabelSingular = isSerie ? 'Episódio' : 'Capítulo';
+  const usesEpisodes = production.unitType === 'episódios';
+  const unitLabelSingular = usesEpisodes ? 'Episódio' : 'Capítulo';
 
   // Find current index
   const currentIndex = production.episodes.findIndex(
@@ -192,7 +194,9 @@ export function ChapterEpisodeReaderPage({
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <span
                 className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                  isSerie
+                  isEspecial
+                    ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                    : isSerie
                     ? 'bg-blue-50 text-blue-700 border border-blue-200'
                     : 'bg-rose-50 text-[#D80050] border border-rose-200'
                 }`}

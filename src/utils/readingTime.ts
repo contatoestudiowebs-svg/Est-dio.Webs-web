@@ -33,7 +33,7 @@ export function calculateReadingTimeMinutes(
   }
 
   // 3. Padrão estimado para capítulos/episódios sem roteiro integral anexado
-  return category === 'Web série' ? 10 : 12;
+  return category === 'Web série' || category === 'Especial' ? 10 : 12;
 }
 
 /**
