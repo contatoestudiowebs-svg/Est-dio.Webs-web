@@ -30,6 +30,7 @@ import { SOCIO_DO_AMOR_EPISODES } from './socioDoAmorData';
 import { TOPAZIO_EPISODES } from './topazioData';
 import { AMAR_A_SEU_MODO_EPISODES } from './amarASeuModoData';
 import { BUSCA_DE_BERCOS_EPISODES } from './buscaDeBercosData';
+import { O_NATAL_QUE_FICOU_EPISODES } from './oNatalQueFicouData';
 import { getCommunityStoryBySlug, convertCommunityStoryToProduction } from './communityData';
 
 function generateUnits(count: number, unitType: UnitType): ChapterEpisode[] {
@@ -497,12 +498,12 @@ export const PRODUCTIONS_DATA: WebProduction[] = [
     category: 'Especial',
     unitType: 'episódios',
     totalUnits: 2,
-    status: 'Em Breve',
+    status: 'Finalizada',
     featured: true,
     highlightOrder: 2,
     coverImage: 'https://static.wixstatic.com/media/cbfc82_c17a817d06f64829b37f4bd56a85ee0e~mv2.png',
     synopsis: 'Gabriel realiza um grande sonho ao comprar sua primeira casa e se prepara para celebrar o primeiro Natal ao lado dos pais em seu novo lar. Cheio de expectativas, ele organiza cada detalhe para receber as pessoas mais importantes de sua vida. Entretanto, uma tragédia inesperada muda completamente o significado daquela noite: seus pais sofrem um grave acidente de carro e não sobrevivem. Diante da dor da perda, Gabriel encontra forças para transformar o sofrimento em um gesto de amor e solidariedade, descobrindo que o verdadeiro espírito natalino está em compartilhar, acolher e fazer a diferença na vida de outras pessoas.',
-    episodes: generateUnits(2, 'episódios')
+    episodes: O_NATAL_QUE_FICOU_EPISODES
   }
 ];
 
