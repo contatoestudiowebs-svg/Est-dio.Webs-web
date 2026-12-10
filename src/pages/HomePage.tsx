@@ -14,6 +14,7 @@ import {
   Users
 } from 'lucide-react';
 import { FeaturedProgrammingCarousel } from '../components/FeaturedProgrammingCarousel';
+import { LatestUpdatesSection } from '../components/LatestUpdatesSection';
 import { SEOHead } from '../components/SEOHead';
 import { WebCard } from '../components/WebCard';
 import { ALL_OFFICIAL_AWARDS_LIST } from '../data/awardsData';
@@ -708,6 +709,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          3.5 ÚLTIMAS ATUALIZAÇÕES (ÚLTIMOS CAPÍTULOS / EPISÓDIOS DISPONÍVEIS)
+         ===================================================================== */}
+      <LatestUpdatesSection onNavigate={onNavigate} />
 
       {/* =====================================================================
           4. FULL CATALOG SECTION WITH TABS (WEB NOVELAS & WEB SÉRIES)
