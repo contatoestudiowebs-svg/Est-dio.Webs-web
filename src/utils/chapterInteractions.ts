@@ -11,7 +11,8 @@ export interface ChapterComment {
 }
 
 const CLICKS_STORAGE_PREFIX = 'estudiowebs_clicks_v1_';
-const COMMENTS_STORAGE_PREFIX = 'estudiowebs_comments_v1_';
+const COMMENTS_STORAGE_PREFIX = 'estudiowebs_comments_v2_';
+const LEGACY_COMMENTS_STORAGE_PREFIX = 'estudiowebs_comments_v1_';
 const SESSION_CLICKED_PREFIX = 'estudiowebs_session_viewed_';
 
 // Deterministic seed for realistic baseline audience counts per episode
@@ -27,68 +28,22 @@ function getBaselineClicks(productionSlug: string, chapterSlug: string): number 
   return 120 + (positive % 360);
 }
 
-// Default initial comments based on chapter to foster community engagement
-function getDefaultSeedComments(productionSlug: string, chapterSlug: string): ChapterComment[] {
-  let hash = 0;
-  const str = `${productionSlug}-${chapterSlug}`;
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash << 5) - hash + str.charCodeAt(i);
-    hash |= 0;
-  }
-  const positive = Math.abs(hash);
-
-  const sampleNames = [
-    'Marcos Vinicius',
-    'Beatriz Alencar',
-    'Camila Rocha',
-    'Rodrigo Sampaio',
-    'Fernanda Prado',
-    'Lucas Mendes',
-    'Juliana Paiva',
-    'Thiago Neves',
-    'Mariana Costa'
-  ];
-
-  const sampleComments = [
-    'Que reviravolta incrível! O autor soube amarrar muito bem cada detalhe nessa parte.',
-    'Estou totalmente preso nessa história desde o primeiro minuto. Ansioso para a continuação!',
-    'Esse final me deixou sem palavras! A escrita e o ritmo são excelentes.',
-    'A construção dos personagens aqui ficou impecável. Uma das melhores webs da emissora!',
-    'Sensacional! O diálogo desse trecho foi muito forte e emocionante.'
-  ];
-
-  const sampleReactions = ['🔥', '👏', '❤️', '😱', '⭐'];
-
-  const name1 = sampleNames[positive % sampleNames.length];
-  const text1 = sampleComments[(positive + 1) % sampleComments.length];
-  const reaction1 = sampleReactions[positive % sampleReactions.length];
-  const likes1 = 4 + (positive % 18);
-
-  const name2 = sampleNames[(positive + 4) % sampleNames.length];
-  const text2 = sampleComments[(positive + 3) % sampleComments.length];
-  const reaction2 = sampleReactions[(positive + 2) % sampleReactions.length];
-  const likes2 = 2 + (positive % 12);
-
-  // Return 2 realistic community comments
-  return [
-    {
-      id: `seed-1-${positive}`,
-      authorName: name1,
-      content: text1,
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(), // ~1 day ago
-      likes: likes1,
-      reaction: reaction1
-    },
-    {
-      id: `seed-2-${positive}`,
-      authorName: name2,
-      content: text2,
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString(), // ~4 hours ago
-      likes: likes2,
-      reaction: reaction2
+function clearLegacyCommentsStorage(): void {
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(LEGACY_COMMENTS_STORAGE_PREFIX)) {
+        keysToRemove.push(k);
+      }
     }
-  ];
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+  } catch {
+    // Ignore storage access errors
+  }
 }
+
+clearLegacyCommentsStorage();
 
 // -------------------------------------------------------------
 // CLICK COUNTER FUNCTIONS
@@ -176,11 +131,9 @@ export function getChapterComments(productionSlug: string, chapterSlug: string):
     if (stored) {
       return JSON.parse(stored);
     }
-    const seed = getDefaultSeedComments(productionSlug, chapterSlug);
-    localStorage.setItem(key, JSON.stringify(seed));
-    return seed;
+    return [];
   } catch {
-    return getDefaultSeedComments(productionSlug, chapterSlug);
+    return [];
   }
 }
 
