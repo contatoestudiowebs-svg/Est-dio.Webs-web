@@ -243,10 +243,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const spotlightGradeItems = useMemo(() => {
     const slugs = [
       'amores-feridos',
+      'o-natal-que-ficou',
       'rasga-mortalha-2',
       'um-novo-rei-2',
       '451',
-      'nada-alem-do-seu-amor',
     ];
     return slugs
       .map((s) => PRODUCTIONS_DATA.find((p) => p.slug === s))
@@ -541,6 +541,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         subtitle={`${item.author} · ${
                           item.slug === 'amores-feridos'
                             ? 'Estreia 11/01'
+                            : item.category === 'Especial'
+                            ? `Especial · ${item.totalUnits} ${item.unitType}`
                             : `${item.totalUnits} ${item.unitType}`
                         }`}
                         coverImage={item.coverImage || ''}

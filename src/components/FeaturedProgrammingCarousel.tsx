@@ -9,17 +9,19 @@ interface FeaturedProgrammingCarouselProps {
   onNavigate: (path: string) => void;
 }
 
-// Ordered list of 8 requested featured productions:
+// Ordered list of featured productions:
 // 1. Amores Feridos (destaque: estreia 11 de janeiro)
-// 2. Rasga Mortalha 2
-// 3. Caminho ao Poder
-// 4. Cold Case Brasil
-// 5. Um Novo Rei 2
-// 6. 451
-// 7. Sócio do Amor
-// 8. Terra de Bravos
+// 2. O Natal que Ficou (Especial de Natal)
+// 3. Rasga Mortalha 2
+// 4. Caminho ao Poder
+// 5. Cold Case Brasil
+// 6. Um Novo Rei 2
+// 7. 451
+// 8. Sócio do Amor
+// 9. Terra de Bravos
 const FEATURED_SLUGS = [
   'amores-feridos',
+  'o-natal-que-ficou',
   'rasga-mortalha-2',
   'caminho-ao-poder',
   'cold-case-brasil',
@@ -48,6 +50,7 @@ function ProductionCardItem({
   const [imgError, setImgError] = useState(false);
   const isAmoresFeridos = production.slug === 'amores-feridos';
   const isSerie = production.category === 'Web série';
+  const isEspecial = production.category === 'Especial';
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -121,7 +124,13 @@ function ProductionCardItem({
             </span>
             <div className="my-auto">
               <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-[#D80050]/20 border border-[#D80050]/40 flex items-center justify-center text-[#D80050]">
-                {isSerie ? <Film className="w-6 h-6" /> : <BookOpen className="w-6 h-6" />}
+                {isEspecial ? (
+                  <Sparkles className="w-6 h-6 text-[#FFDD00]" />
+                ) : isSerie ? (
+                  <Film className="w-6 h-6" />
+                ) : (
+                  <BookOpen className="w-6 h-6" />
+                )}
               </div>
               <p className="text-white font-bold text-base font-brand">{production.title}</p>
             </div>
@@ -161,7 +170,13 @@ function ProductionCardItem({
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-black/70 backdrop-blur-md text-white border border-white/20">
-                  {isSerie ? <Film className="w-3 h-3 text-cyan-300" /> : <BookOpen className="w-3 h-3 text-rose-300" />}
+                  {isEspecial ? (
+                    <Sparkles className="w-3 h-3 text-[#FFDD00]" />
+                  ) : isSerie ? (
+                    <Film className="w-3 h-3 text-cyan-300" />
+                  ) : (
+                    <BookOpen className="w-3 h-3 text-rose-300" />
+                  )}
                   <span>{production.category}</span>
                   <span className="text-white/40">·</span>
                   <span className="text-slate-200">{production.totalUnits} {production.unitType}</span>
