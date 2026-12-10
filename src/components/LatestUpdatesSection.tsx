@@ -31,14 +31,14 @@ function LatestUpdateCard({
   item: LatestUpdateItem;
   onNavigate: (path: string) => void;
 }) {
-  const { production, episode, availableCount } = item;
+  const { production, episode } = item;
   const coverUrl = useProductionCover(production.slug, production.coverImage);
   const [imgError, setImgError] = useState(false);
 
   const isEspecial = production.category === 'Especial';
   const isSerie = production.category === 'Web série';
   const usesEpisodes = production.unitType === 'episódios';
-  const unitStatusLabel = usesEpisodes ? 'Episódio disponível' : 'Capítulo disponível';
+  const unitStatusLabel = usesEpisodes ? 'Episódio postado' : 'Capítulo postado';
 
   const episodeDisplayTitle =
     episode.title && episode.title !== episode.label
@@ -46,6 +46,7 @@ function LatestUpdateCard({
       : episode.label;
 
   const targetChapterPath = `/webs/${production.slug}/${episode.slug}`;
+  const pageCount = episode.pdfPages?.length ?? 0;
 
   return (
     <article
@@ -84,7 +85,7 @@ function LatestUpdateCard({
           )}
         </div>
 
-        {/* Content Details */}
+        {/* Posted Episode / Chapter Details */}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-bold">
             <span
@@ -107,25 +108,25 @@ function LatestUpdateCard({
             </span>
           </div>
 
-          {/* Production Title & Author */}
-          <div className="mt-1 flex items-center gap-2">
+          {/* Episode / Chapter Primary Title */}
+          <h3 className="mt-1 text-sm sm:text-base font-black text-slate-950 group-hover:text-[#D80050] font-brand leading-snug line-clamp-2 transition-colors">
+            {episodeDisplayTitle} — {production.title}
+          </h3>
+
+          {/* Author & Link to Production */}
+          <div className="mt-0.5 flex items-center gap-2">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onNavigate(`/webs/${production.slug}`);
               }}
-              className="text-left text-xs font-bold text-slate-500 hover:text-slate-950 transition-colors truncate cursor-pointer"
+              className="text-left text-xs font-semibold text-slate-500 hover:text-slate-950 transition-colors truncate cursor-pointer"
               title={`Abrir página de ${production.title}`}
             >
-              {production.title} · {production.author}
+              Por {production.author}
             </button>
           </div>
-
-          {/* Latest Available Chapter / Episode Title */}
-          <h3 className="mt-1 text-sm sm:text-base font-black text-slate-950 group-hover:text-[#D80050] font-brand leading-snug line-clamp-2 transition-colors">
-            {episodeDisplayTitle}
-          </h3>
 
           {episode.summary && (
             <p className="mt-1.5 text-xs text-slate-600 font-reading line-clamp-2 leading-relaxed">
@@ -135,19 +136,21 @@ function LatestUpdateCard({
         </div>
       </div>
 
-      {/* Card Footer: Metadata + Direct Reader/Audio/PDF Actions */}
+      {/* Card Footer: Episode Metadata + Direct Reader/Audio/PDF Actions */}
       <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-[11px] font-semibold text-slate-500 tabular-nums">
           <span className="inline-flex items-center gap-1">
             <Clock className="w-3 h-3 text-slate-400" />
             <span>{formatReadingTime(episode, production.category)}</span>
           </span>
-          <span aria-hidden="true" className="text-slate-300">
-            ·
-          </span>
-          <span>
-            {availableCount}/{production.totalUnits} {production.unitType}
-          </span>
+          {pageCount > 0 && (
+            <>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <span>{pageCount} páginas</span>
+            </>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -257,7 +260,7 @@ export function LatestUpdatesSection({ onNavigate }: LatestUpdatesSectionProps) 
           <div>
             <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#D80050] inline-flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Atualização Automática · Top {MAX_LATEST_UPDATES} Recentes</span>
+              <span>Atualização Automática · Últimos {MAX_LATEST_UPDATES} Postados</span>
             </span>
             <h2
               id="ultimas-atualizacoes-heading"
@@ -266,7 +269,7 @@ export function LatestUpdatesSection({ onNavigate }: LatestUpdatesSectionProps) 
               Últimas Atualizações
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-600 font-reading max-w-2xl">
-              Os {MAX_LATEST_UPDATES} capítulos e episódios mais recentes disponibilizados nas produções do Estúdio Webs.
+              Os {MAX_LATEST_UPDATES} últimos capítulos e episódios postados e liberados para leitura no Estúdio Webs.
             </p>
           </div>
 
@@ -281,7 +284,7 @@ export function LatestUpdatesSection({ onNavigate }: LatestUpdatesSectionProps) 
                   : 'text-slate-700 hover:text-slate-950'
               }`}
             >
-              Todas ({topAllUpdates.length})
+              Todos ({topAllUpdates.length})
             </button>
             <button
               type="button"
@@ -293,7 +296,7 @@ export function LatestUpdatesSection({ onNavigate }: LatestUpdatesSectionProps) 
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Web Novelas ({novelasUpdates.length})</span>
+              <span>Capítulos ({novelasUpdates.length})</span>
             </button>
             <button
               type="button"
@@ -305,7 +308,7 @@ export function LatestUpdatesSection({ onNavigate }: LatestUpdatesSectionProps) 
               }`}
             >
               <Film className="w-3.5 h-3.5" />
-              <span>Web Séries ({seriesUpdates.length})</span>
+              <span>Séries ({seriesUpdates.length})</span>
             </button>
             {especiaisUpdates.length > 0 && (
               <button
@@ -324,7 +327,7 @@ export function LatestUpdatesSection({ onNavigate }: LatestUpdatesSectionProps) 
           </div>
         </div>
 
-        {/* Updates Grid (2 balanced columns for 10 items) */}
+        {/* Updates Grid (2 balanced columns for up to 10 posted episodes/chapters) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {visibleUpdates.map((item) => (
             <LatestUpdateCard
@@ -338,7 +341,7 @@ export function LatestUpdatesSection({ onNavigate }: LatestUpdatesSectionProps) 
         {/* Clean Catalog Link Footer */}
         <div className="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-semibold text-slate-500">
-            Exibindo até {MAX_LATEST_UPDATES} atualizações recentes · Atualizado automaticamente conforme novos capítulos e episódios são liberados
+            Exibindo os {MAX_LATEST_UPDATES} episódios e capítulos mais recentes · Atualizado automaticamente a cada nova postagem
           </span>
           <button
             type="button"

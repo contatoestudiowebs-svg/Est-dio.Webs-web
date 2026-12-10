@@ -3,12 +3,13 @@ import { ChapterEpisode, WebProduction } from '../types';
 
 export const MAX_LATEST_UPDATES = 10;
 
-const TRACKER_STORAGE_KEY = 'estudiowebs_updates_tracker_v1';
+const TRACKER_STORAGE_KEY = 'estudiowebs_episode_updates_tracker_v2';
 
-// Baseline count of available chapters/episodes (with PDF pages or PDF URL) at current release.
-// Whenever a production gains new chapters/episodes above this baseline (or a new production is added),
-// it is automatically promoted to the top of Últimas Atualizações.
+// Baseline count of available chapters/episodes (with PDF pages or PDF URL) before new posts.
+// Any episode/chapter beyond this baseline (or in newly added/updated productions)
+// is automatically placed at the top of Últimas Atualizações individually.
 const BASELINE_AVAILABLE_COUNTS: Record<string, number> = {
+  'amores-feridos': 0,
   'busca-de-bercos': 35,
   'socio-do-amor': 25,
   'caminho-ao-poder': 10,
@@ -44,21 +45,13 @@ const BASELINE_AVAILABLE_COUNTS: Record<string, number> = {
 
 const INITIAL_RELEASE_ORDER: string[] = Object.keys(BASELINE_AVAILABLE_COUNTS);
 
-interface SnapshotEntry {
-  count: number;
-  lastNumber: number;
-  lastSlug: string;
-  updatedAt: number;
-}
-
 export interface LatestUpdateItem {
   production: WebProduction;
   episode: ChapterEpisode;
-  availableCount: number;
-  updatedAt: number;
+  postedAt: number;
 }
 
-function readSnapshot(): Record<string, SnapshotEntry> {
+function readSnapshot(): Record<string, number> {
   try {
     const raw = localStorage.getItem(TRACKER_STORAGE_KEY);
     return raw ? JSON.parse(raw) : {};
@@ -67,7 +60,7 @@ function readSnapshot(): Record<string, SnapshotEntry> {
   }
 }
 
-function writeSnapshot(snapshot: Record<string, SnapshotEntry>): void {
+function writeSnapshot(snapshot: Record<string, number>): void {
   try {
     localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(snapshot));
   } catch {
@@ -82,7 +75,8 @@ export function getLatestAvailableUpdates(
   INITIAL_RELEASE_ORDER.forEach((slug, idx) => rankMap.set(slug, idx));
 
   const prevSnapshot = readSnapshot();
-  const nextSnapshot: Record<string, SnapshotEntry> = { ...prevSnapshot };
+  const hasExistingSnapshot = Object.keys(prevSnapshot).length > 0;
+  const nextSnapshot: Record<string, number> = { ...prevSnapshot };
   const now = Date.now();
   let snapshotChanged = false;
 
@@ -95,53 +89,45 @@ export function getLatestAvailableUpdates(
     );
     if (available.length === 0) continue;
 
-    const latestEpisode = available[available.length - 1];
-    const prev = prevSnapshot[production.slug];
     const baselineCount = BASELINE_AVAILABLE_COUNTS[production.slug] ?? 0;
-    const isNewOrUpdatedBeyondBaseline = available.length > baselineCount;
+    const rank = rankMap.get(production.slug) ?? 999;
 
-    let updatedAt: number;
+    for (let idx = 0; idx < available.length; idx++) {
+      const episode = available[idx];
+      const key = `${production.slug}::${episode.slug}`;
+      const existingTimestamp = prevSnapshot[key];
 
-    if (prev) {
-      const changedSinceVisit =
-        available.length > prev.count ||
-        latestEpisode.slug !== prev.lastSlug ||
-        latestEpisode.number !== prev.lastNumber;
+      let postedAt: number;
 
-      if (changedSinceVisit) {
-        updatedAt = now + i;
+      if (typeof existingTimestamp === 'number') {
+        postedAt = existingTimestamp;
+      } else if (hasExistingSnapshot || idx >= baselineCount) {
+        // Newly posted episode/chapter (either added after first visit or beyond release baseline)
+        postedAt =
+          now +
+          (idx - baselineCount) * 1_000 +
+          (productions.length - i);
         snapshotChanged = true;
       } else {
-        updatedAt = prev.updatedAt;
+        // Baseline episode ordering: latest episode from each baseline production comes first
+        const distanceFromLast = available.length - 1 - idx;
+        postedAt = now - distanceFromLast * 120_000 - (rank + 1) * 1_000;
+        snapshotChanged = true;
       }
-    } else if (isNewOrUpdatedBeyondBaseline) {
-      // Newly released chapters/episodes or newly added production since baseline
-      updatedAt = now + (available.length - baselineCount) * 1000 + (productions.length - i);
-      snapshotChanged = true;
-    } else {
-      const rank = rankMap.get(production.slug) ?? 999;
-      updatedAt = now - (rank + 1) * 60_000;
-      snapshotChanged = true;
+
+      nextSnapshot[key] = postedAt;
+
+      items.push({
+        production,
+        episode,
+        postedAt,
+      });
     }
-
-    nextSnapshot[production.slug] = {
-      count: available.length,
-      lastNumber: latestEpisode.number,
-      lastSlug: latestEpisode.slug,
-      updatedAt,
-    };
-
-    items.push({
-      production,
-      episode: latestEpisode,
-      availableCount: available.length,
-      updatedAt,
-    });
   }
 
   if (snapshotChanged) {
     writeSnapshot(nextSnapshot);
   }
 
-  return items.sort((a, b) => b.updatedAt - a.updatedAt);
+  return items.sort((a, b) => b.postedAt - a.postedAt);
 }
