@@ -30,10 +30,10 @@ export const UPCOMING_PRODUCTIONS_DATA: UpcomingProduction[] = [
   },
   {
     id: 'vem-ai-4',
-    coverImage: 'https://static.wixstatic.com/media/cbfc82_a56f8e3fba404328bfb060470d03df41~mv2.png/v1/fill/w_362,h_536,al_c,q_85,enc_avif,quality_auto/cbfc82_a56f8e3fba404328bfb060470d03df41~mv2.png',
+    coverImage: 'https://static.wixstatic.com/media/cbfc82_826c530ae0d64d55ac52437123d888f6~mv2.png/v1/fill/w_362,h_536,al_c,q_85,enc_avif,quality_auto/cat%C3%A1logo-Segunda-Familia%20(1).png',
     category: 'Web novela',
     status: 'Estreia em breve • Data a definir',
-    altText: 'Capa oficial de Web Novela - Estreia em Breve no Estúdio Webs'
+    altText: 'Capa oficial de Segunda Família - Estreia em Breve no Estúdio Webs'
   },
   {
     id: 'vem-ai-5',
